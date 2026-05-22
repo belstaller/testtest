@@ -1,0 +1,24 @@
+# docker-compose.override.yml
+#
+# Development overrides — automatically merged by `docker compose up`.
+# Enables hot-reload and exposes additional ports for local debugging.
+# This file is intentionally gitignored for production deployments.
+
+name: anthropic-test
+
+services:
+  backend:
+    command: >
+      uvicorn src.interfaces.api.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+      --reload-dir src
+      --log-level info
+    volumes:
+      - ./src:/app/src
+      - ./alembic:/app/alembic
+
+  db:
+    ports:
+      - "5432:5432"
